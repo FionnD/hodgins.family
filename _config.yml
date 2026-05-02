@@ -1,7 +1,7 @@
 title: Hodgins Genealogy
 description: A site about the Hodgins family genealogy.
-url: "https://hodgins.family"
-baseurl: ""
+url: "https://fionn.xyz"
+baseurl: "/hodgins.family"
 
 # Theme — use Minima, which is supported by GitHub Pages out of the box.
 theme: minima

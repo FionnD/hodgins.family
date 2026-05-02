@@ -24,7 +24,7 @@ The Brixham trawlers had been venturing into Irish fishing grounds in Dublin Bay
 
 A post on 'Dundrummethodist' (author unknown) describes the migration as follows
 
-'.*..that a fleet of over 80 Torbay fishing boats carrying wives and families, set sail for Ringsend in the late 1820’s with the intention of settling there. They came in on a wave of immigration, each boat carrying a copy of the Holy Bible that was given as a personal gift from Reverend Lyte. Their surnames included Alexander, Andrews, Aplin, Barr, Beckett, Blackmore, Boon, Bowden, Davy,  
+*'...that a fleet of over 80 Torbay fishing boats carrying wives and families, set sail for Ringsend in the late 1820’s with the intention of settling there. They came in on a wave of immigration, each boat carrying a copy of the Holy Bible that was given as a personal gift from Reverend Lyte. Their surnames included Alexander, Andrews, Aplin, Barr, Beckett, Blackmore, Boon, Bowden, Davy,  
 Dunwoody, Elliot, Gray, Hawkins, Hodgins, Jones, Leech, Lewis, Ince, Marshall, Mays, Memery, Payne, Pullen, Rackley, Richardson, Rowden, Saunders, Simms,  
 Sims, Syms, Weldrick and Weir'*.
 
@@ -54,11 +54,11 @@ This way of life came to an end, as sail power was eventually replaced by steam.
 
 ![](/assets/images/introduction/416d8f53fa.png)
 
-<img src="/assets/images/introduction/df81e0e528.png" width="454" height="971" />
+![](/assets/images/introduction/df81e0e528.png)
 
 Evidence that the Torbays were in Ringsend comes from memorials in St Matthews parish in 1840, and an account reported by historian Turtle Bunbury, assuming errors only in spelling; 
 
-He*re lieth the remains of Jane BARTLETT, a native of Brixham, Devonshire.*
+*Here lieth the remains of Jane BARTLETT, a native of Brixham, Devonshire.*
 
 *She died in Sandymount, 10th Sept. 1848, aged 55 years. Also Harriet,*
 
