@@ -1,0 +1,224 @@
+---
+---
+
+$brand-color: #6b4423;
+$brand-color-light: #a08566;
+$text-color: #2a2a2a;
+$background-color: #fbfaf6;
+$grey-color: #585858;
+$grey-color-light: #c4bfb3;
+$grey-color-dark: #3a3a3a;
+
+$base-font-family: "Charter", "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", "Droid Serif", Times, serif;
+$base-font-size: 19px;
+$base-line-height: 1.7;
+$content-width: 760px;
+$on-palm: 600px;
+$on-laptop: 800px;
+
+@import "minima";
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: $text-color;
+  background-color: $background-color;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+}
+
+.site-header {
+  border-top: none;
+  border-bottom: 1px solid $grey-color-light;
+  background-color: $background-color;
+  min-height: 64px;
+}
+
+.site-title,
+.site-title:visited {
+  font-family: $base-font-family;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.01em;
+  color: $brand-color;
+}
+
+.site-nav .page-link {
+  color: $grey-color-dark;
+  font-size: 0.95rem;
+
+  &:hover {
+    color: $brand-color;
+    text-decoration: none;
+  }
+}
+
+.page-content {
+  padding: 3rem 0 4rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $base-font-family;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: $grey-color-dark;
+  line-height: 1.25;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+}
+
+h1 { font-size: 2.1rem; margin-top: 0; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+
+.post-title,
+.post-content h1 {
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 0.4em;
+}
+
+.post-meta {
+  color: $grey-color;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+p {
+  margin-bottom: 1.2em;
+}
+
+a {
+  color: $brand-color;
+  text-decoration: none;
+  border-bottom: 1px solid rgba($brand-color, 0.25);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    color: darken($brand-color, 10%);
+    border-bottom-color: $brand-color;
+    text-decoration: none;
+  }
+}
+
+.site-nav .page-link,
+.site-title {
+  border-bottom: none;
+}
+
+.post-content {
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  figure {
+    margin: 2rem auto;
+    text-align: center;
+
+    img {
+      margin: 0 auto;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: $grey-color;
+      line-height: 1.4;
+    }
+  }
+
+  blockquote {
+    border-left: 3px solid $brand-color-light;
+    color: $grey-color-dark;
+    font-style: italic;
+    padding-left: 1.2rem;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+
+  ul, ol {
+    margin-bottom: 1.2em;
+
+    li {
+      margin-bottom: 0.3em;
+    }
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid $grey-color-light;
+    margin: 3rem auto;
+    max-width: 200px;
+  }
+}
+
+.post-list {
+  list-style: none;
+  margin-left: 0;
+
+  > li {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid $grey-color-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.3em;
+  }
+}
+
+.post-link {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: $grey-color-dark;
+  border-bottom: none;
+
+  &:hover {
+    color: $brand-color;
+  }
+}
+
+.home > h1,
+.home > h2 {
+  border-bottom: 1px solid $grey-color-light;
+  padding-bottom: 0.3em;
+}
+
+.site-footer {
+  border-top: 1px solid $grey-color-light;
+  padding: 2rem 0;
+  font-size: 0.85rem;
+  color: $grey-color;
+  background-color: $background-color;
+}
+
+@media screen and (max-width: $on-palm) {
+  body {
+    font-size: 17px;
+  }
+
+  .post-title,
+  .post-content h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.15rem; }
+}
