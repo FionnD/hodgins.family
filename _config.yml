@@ -18,7 +18,6 @@ timezone: Europe/Dublin
 header_pages:
   - index.md
   - family-tree.md
-  - contact.md
 
 # Exclude things we don't want shipped to the built site.
 exclude:
