@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import html2text\")",
+      "Bash(python3 *)",
+      "Bash(awk -F/ '{print $1}')",
+      "Bash(curl -sI -o /dev/null -w '%{http_code}\\\\n' https://hodgins.family/)",
+      "Bash(curl -sI -o /dev/null -w '%{http_code}\\\\n' \"https://lh4.googleusercontent.com/4bAkJs2QdFjr6gmuXArnksjXrC1KSJ5iN0JAUjlqcfDyDrU2A-RIGIXPHjucawvEMGesYrEZUvWx1b7U3BQvoCB68Qpn5bv5ETGtNqMF8MJlZxEfPicqydIhNoa1rrzM8fIXSpMW\")",
+      "Bash(curl -sI \"https://hodgins.family/wp-content/uploads/2022/03/hodgins-1.png\")",
+      "Bash(curl -sI \"http://hodgins.family/wp-content/uploads/2022/03/Hodgins-Gray-tree-scaled.jpg\")",
+      "Bash(curl -sIL \"http://hodgins.family/wp-content/uploads/2022/03/Hodgins-Gray-tree-scaled.jpg\")",
+      "Bash(curl -sI \"https://hodgins.family/wp-content/uploads/2022/03/Hodgins-Gray-tree-scaled.jpg\")",
+      "Bash(curl -s \"https://archive.org/wayback/available?url=http://hodgins.family/wp-content/uploads/2022/03/Hodgins-Gray-tree-scaled.jpg\")",
+      "Bash(curl -s \"https://archive.org/wayback/available?url=hodgins.family\")",
+      "Bash(curl -s \"https://archive.org/wayback/available?url=hodgins.family/hodgins-family\")",
+      "Bash(curl -sI \"https://hodgins.family/wp-content/uploads/2022/03/\")",
+      "Bash(curl -s \"https://hodgins.family/\")",
+      "Bash(file assets/images/introduction/*)",
+      "Bash(bundle config *)",
+      "Bash(bundle install *)",
+      "Read(//opt/homebrew/opt/**)",
+      "Read(//opt/homebrew/Cellar/**)",
+      "Bash(brew list *)",
+      "Bash(docker info *)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Read(//Users/fionn/.ssh/**)",
+      "Bash(git credential-osxkeychain *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

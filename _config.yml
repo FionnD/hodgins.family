@@ -1,0 +1,47 @@
+title: Hodgins Genealogy
+description: A site about the Hodgins family genealogy.
+url: "https://hodgins.family"
+baseurl: ""
+
+# Theme — use Minima, which is supported by GitHub Pages out of the box.
+theme: minima
+minima:
+  skin: classic
+  social_links: []
+
+# Build settings
+markdown: kramdown
+permalink: /:slug/
+timezone: Europe/Dublin
+
+# Page list shown in Minima's header (matches the old site's nav).
+header_pages:
+  - index.md
+  - family-tree.md
+  - contact.md
+
+# Exclude things we don't want shipped to the built site.
+exclude:
+  - hodginsgenealogy.WordPress.2026-04-12.xml
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
