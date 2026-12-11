@@ -20,6 +20,7 @@
 			"database_id": "518922bb-6dff-48a4-9e5e-fccb31e3d968",
 		},
 	],
+	"send_email": [{ "name": "EMAIL" }],
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",

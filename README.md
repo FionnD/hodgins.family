@@ -38,6 +38,7 @@ The Worker must stay on the **Workers Paid** plan (`limits.cpu_ms` in `wrangler.
 | D1 | `hodgins-family` (`518922bb-…`) |
 | R2 | `hodgins-family-media` |
 | Secret | `EMDASH_ENCRYPTION_KEY` (set with `wrangler secret put`) |
+| Email | Cloudflare Email Sending from `noreply@mail.hodgins.family` (`EMAIL` binding, 3,000/month included) |
 
 ## Migration from Jekyll/WordPress
 

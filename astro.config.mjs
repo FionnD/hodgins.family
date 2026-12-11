@@ -1,6 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins/cloudflare-email";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
@@ -28,6 +29,8 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			// Sign-in links, invites and account recovery via Cloudflare Email Sending
+			plugins: [cloudflareEmail({ from: { email: "noreply@mail.hodgins.family", name: "Hodgins Genealogy" } })],
 		}),
 	],
 	fonts: [
