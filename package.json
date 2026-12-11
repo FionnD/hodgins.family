@@ -11,8 +11,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
-    "typecheck": "astro check"
+    "deploy": "astro build && npm run migrate && wrangler deploy",
+    "typecheck": "astro check",
+    "migrate": "CLOUDFLARE_ACCOUNT_ID=3a819ddcefb49858999260a59fb4f53d emdash migrate --d1 518922bb-6dff-48a4-9e5e-fccb31e3d968"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",

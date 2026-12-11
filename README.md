@@ -1,68 +1,48 @@
-# EmDash Blog Template (Cloudflare)
+# Hodgins Genealogy (EmDash)
 
-A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash) and deployed on Cloudflare Workers with D1 and R2.
+The hodgins.family site, run on [EmDash](https://github.com/emdash-cms/emdash): an Astro CMS on Cloudflare Workers with D1 (database) and R2 (photos).
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/blog-cloudflare)
+- Site: https://hodgins-family.hodgins-emdash.workers.dev
+- Editor: https://hodgins-family.hodgins-emdash.workers.dev/_emdash/admin
 
-![Blog template homepage](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-desktop.jpg)
+## Editing (for whoever runs the site)
 
-## What's Included
+Sign in at `/_emdash/admin`. Family pages are under **Families**, the Introduction and Family Tree under **Pages**, photos under **Media**. Changes go live when you press Publish.
 
-- Featured post hero on the homepage
-- Post archive with reading time estimates
-- Category and tag archives
-- Full-text search
-- RSS feed
-- SEO metadata and JSON-LD
-- Dark/light mode
+Some pictures and one PDF from the old WordPress site were lost. Each spot has a note in the text: *"Picture missing from the old website — please re-add: …"*. Search for "Picture missing" to find them.
 
-## Pages
+## Development
 
-| Page | Route |
-|---|---|
-| Homepage | `/` |
-| All posts | `/posts` |
-| Single post | `/posts/:slug` |
-| Category archive | `/category/:slug` |
-| Tag archive | `/tag/:slug` |
-| Search | `/search` |
-| Static pages | `/pages/:slug` |
-| 404 | fallback |
-
-## Screenshots
-
-| | Desktop | Mobile |
-|---|---|---|
-| Light | ![homepage light desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-desktop.jpg) | ![homepage light mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-mobile.jpg) |
-| Dark | ![homepage dark desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-dark-desktop.jpg) | ![homepage dark mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-dark-mobile.jpg) |
-
-## Infrastructure
-
-- **Runtime:** Cloudflare Workers
-- **Database:** D1
-- **Storage:** R2
-- **Framework:** Astro with `@astrojs/cloudflare`
-
-## Local Development
-
-```bash
+```sh
 npm install
-npm run dev
+npm run dev          # http://localhost:4321, admin at /_emdash/admin
 ```
-
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies the blog seed during setup. The site is available at http://localhost:4321.
 
 ## Deploying
 
-```bash
+Needs Wrangler logged in to the Cloudflare account and a token for D1 migrations:
+
+```sh
 npx wrangler login
-npm run deploy
+export CLOUDFLARE_API_TOKEN=...   # token with D1 edit permission
+npm run deploy                    # build → apply EmDash DB migrations → wrangler deploy
 ```
 
-The first deployment provisions the named D1 database and R2 bucket from `wrangler.jsonc`. See [Deploy to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/) for production setup, or use the deploy button above.
+The Worker must stay on the **Workers Paid** plan (`limits.cpu_ms` in `wrangler.jsonc`). The free plan's 10ms CPU limit makes EmDash fail intermittently.
 
-## See Also
+## Infrastructure
 
-- [Node.js variant](../blog) -- same template using SQLite and local file storage
-- [All templates](../)
-- [EmDash documentation](https://docs.emdashcms.com/)
+| Thing | Name |
+|---|---|
+| Worker | `hodgins-family` |
+| D1 | `hodgins-family` (`518922bb-…`) |
+| R2 | `hodgins-family-media` |
+| Secret | `EMDASH_ENCRYPTION_KEY` (set with `wrangler secret put`) |
+
+## Migration from Jekyll/WordPress
+
+`scripts/import-jekyll.mjs` imported the Jekyll rebuild (`main` branch of this repo) on 2026-12-11. Running it again skips anything already there:
+
+```sh
+node scripts/import-jekyll.mjs ../hodgins.family <site-url> <api-token>
+```

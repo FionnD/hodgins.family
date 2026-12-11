@@ -21,6 +21,36 @@ const token = tokenArg ?? process.env.EMDASH_TOKEN;
 const isLocal = /localhost|127\.0\.0\.1/.test(baseUrl);
 const client = new EmDashClient({ baseUrl, ...(token ? { token } : { devBypass: isLocal }) });
 
+// Free Workers plan has a 10ms CPU cap; heavy requests sometimes 503. Retry them.
+async function retry(fn, label) {
+	for (let attempt = 1; ; attempt++) {
+		try { return await fn(); }
+		catch (e) {
+			if (attempt >= 8 || ![500, 502, 503, 504].includes(e.status)) throw e;
+			console.log(`retry ${attempt} ${label} (${e.status})`);
+			await new Promise((r) => setTimeout(r, 1500 * attempt));
+		}
+	}
+}
+
+// Create that tolerates "succeeded server-side but the response was a 503":
+// on a slug conflict after a retry, look the entry up instead of failing.
+async function createOnce(collection, input) {
+	let attempted = false;
+	return retry(async () => {
+		try { return await client.create(collection, input); }
+		catch (e) {
+			if (attempted && e.status === 409) {
+				const page = await client.list(collection, { limit: 100 });
+				const found = page.items.find((i) => i.slug === input.slug);
+				if (found) return found;
+			}
+			attempted = true;
+			throw e;
+		}
+	}, input.slug);
+}
+
 const cachePath = new URL(`./.media-cache-${new URL(baseUrl).host.replace(/[^a-z0-9.-]/gi, "_")}.json`, import.meta.url);
 const mediaCache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, "utf8")) : {};
 const saveCache = () => writeFileSync(cachePath, JSON.stringify(mediaCache, null, 2));
@@ -43,7 +73,7 @@ const attr = (tag, name) => { const m = tag.match(new RegExp(`${name}="([^"]*)"`
 async function uploadLocal(relPath, alt) {
 	if (mediaCache[relPath]) return mediaCache[relPath];
 	const file = join(repo, relPath.replace(/^\//, ""));
-	const item = await client.mediaUpload(readFileSync(file), basename(file), alt ? { alt } : undefined);
+	const item = await retry(() => client.mediaUpload(readFileSync(file), basename(file), alt ? { alt } : undefined), basename(file));
 	mediaCache[relPath] = { id: item.id, url: item.url, width: item.width, height: item.height, mimeType: item.mimeType, filename: item.filename, storageKey: item.storageKey };
 	saveCache();
 	return mediaCache[relPath];
@@ -143,7 +173,7 @@ for (const file of readdirSync(postsDir).filter((f) => f.endsWith(".md")).sort()
 	if (have.has(slug)) { console.log(`skip  ${slug} (exists)`); continue; }
 	const { markdown, first } = await convert(slug, body);
 	const date = new Date((fm.date ?? file.slice(0, 10)).replace(" ", "T") + (fm.date?.includes(":") ? "Z" : "T12:00:00Z")).toISOString();
-	const created = await client.create("posts", {
+	const created = await createOnce("posts", {
 		slug,
 		data: { title: fm.title, content: markdown, excerpt: excerptOf(markdown), ...(first ? { featured_image: mediaValue(first, fm.title) } : {}) },
 		...(margaret ? { bylines: [{ bylineId: margaret.id }] } : {}),
@@ -151,7 +181,7 @@ for (const file of readdirSync(postsDir).filter((f) => f.endsWith(".md")).sort()
 		publishedAt: date,
 		createdAt: date,
 	});
-	await client.publish("posts", created.id, { publishedAt: date });
+	await retry(() => client.publish("posts", created.id, { publishedAt: date }), slug);
 	console.log(`post  ${slug}`);
 }
 
@@ -170,8 +200,8 @@ const pages = [
 for (const p of pages) {
 	if (havePages.has(p.slug)) { console.log(`skip  page ${p.slug} (exists)`); continue; }
 	const { markdown } = await convert(p.slug, p.body);
-	const created = await client.create("pages", { slug: p.slug, data: { title: p.title, content: markdown } });
-	await client.publish("pages", created.id);
+	const created = await createOnce("pages", { slug: p.slug, data: { title: p.title, content: markdown } });
+	await retry(() => client.publish("pages", created.id), p.slug);
 	console.log(`page  ${p.slug}`);
 }
 
