@@ -8,6 +8,7 @@
 		{
 			"binding": "DB",
 			"database_name": "hodgins-family",
+			"database_id": "518922bb-6dff-48a4-9e5e-fccb31e3d968",
 		},
 	],
 	"r2_buckets": [
