@@ -1,0 +1,198 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Hodgins Genealogy",
+		"description": "Family history of the Hodgins, Memery, Gray and related families",
+		"author": "Hodgins family"
+	},
+	"settings": {
+		"title": "Hodgins Genealogy",
+		"tagline": "Tracing the Hodgins, Memery, Gray and related families",
+		"timezone": "Europe/Dublin"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Families",
+			"labelSingular": "Family page",
+			"urlPattern": "/posts/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"commentsEnabled": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/pages/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "families",
+					"label": "Families"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": []
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-margaret",
+			"slug": "margaret",
+			"displayName": "Margaret"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Introduction",
+					"url": "/pages/introduction"
+				},
+				{
+					"type": "custom",
+					"label": "Families",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "Family Tree",
+					"url": "/pages/family-tree"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Sidebar",
+			"description": "Widget area displayed on single family pages",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Search"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Families",
+					"props": {
+						"count": 20,
+						"showDate": false
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Footer",
+			"description": "Widget area displayed in the site footer",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "b0",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A family history site collecting what we have learned about the Hodgins family and its related branches.",
+									"_key": "s0"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"sections": [],
+	"content": {
+		"posts": [],
+		"pages": []
+	}
+}
