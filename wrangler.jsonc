@@ -6,6 +6,13 @@
 	"compatibility_flags": ["nodejs_compat"],
 	// Workers Paid plan: EmDash needs more than the free 10ms CPU per request
 	"limits": { "cpu_ms": 30000 },
+	// workers.dev stays on only until the admin passkey is moved to hodgins.family; then set false
+	"workers_dev": true,
+	"preview_urls": false,
+	"routes": [
+		{ "pattern": "hodgins.family", "custom_domain": true },
+		{ "pattern": "www.hodgins.family", "custom_domain": true },
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",

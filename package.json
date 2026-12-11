@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "deploy": "astro build && npm run migrate && wrangler deploy",
     "typecheck": "astro check",
-    "migrate": "CLOUDFLARE_ACCOUNT_ID=3a819ddcefb49858999260a59fb4f53d emdash migrate --d1 518922bb-6dff-48a4-9e5e-fccb31e3d968"
+    "migrate": "CLOUDFLARE_ACCOUNT_ID=3a819ddcefb49858999260a59fb4f53d emdash migrate --d1 518922bb-6dff-48a4-9e5e-fccb31e3d968 --expected-target-fingerprint 1cb48b74ceddccb789feab54c84e0e2f5dd0bd27dedc5468cbfd3733729e9a81"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",

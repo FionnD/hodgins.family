@@ -2,8 +2,8 @@
 
 The hodgins.family site, run on [EmDash](https://github.com/emdash-cms/emdash): an Astro CMS on Cloudflare Workers with D1 (database) and R2 (photos).
 
-- Site: https://hodgins-family.hodgins-emdash.workers.dev
-- Editor: https://hodgins-family.hodgins-emdash.workers.dev/_emdash/admin
+- Site: https://hodgins.family
+- Editor: https://hodgins.family/_emdash/admin
 
 ## Editing (for whoever runs the site)
 
